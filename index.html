@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI Helper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1c92d2 0%, #007cf0 100%);
+            /* soft blue diagonal gradient */
+        }
+        .chat-container {
+            background: #f7faffcc;
+            border-radius: 2rem;
+            box-shadow: 0 12px 32px #1958a420, 0 2px 8px #007cf018;
+            max-width: 450px;
+            width: 95vw;
+            height: 88vh;
+            min-height: 570px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        header {
+            padding: 1.7rem 1rem 1rem 1rem;
+            text-align: center;
+            background: transparent;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #2793e6 40%, #005bb3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            gap: 0.7rem;
+        }
+        .brand-logo {
+            background: linear-gradient(135deg, #2b6cb0 60%, #7ec0ee 100%);
+            color: #fff;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            box-shadow: 0 0 0 3px #d6eafe, 0 2px 10px #38a7d888;
+        }
+        #chat-history {
+            flex: 1;
+            padding: 2rem 1.3rem 1rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.05rem;
+            overflow-y: auto;
+            background: transparent;
+        }
+        .message-row {
+            width: 100%;
+            display: flex;
+        }
+        .message-row.user {
+            justify-content: flex-end;
+        }
+        .message-row.bot {
+            justify-content: flex-start;
+        }
+        .message {
+            max-width: 76%;
+            padding: 0.82rem 1.25rem;
+            border-radius: 1.20rem;
+            font-size: 1.07rem;
+            line-height: 1.55;
+            font-weight: 400;
+            word-break: break-word;
+            box-shadow: 0 1px 8px #3293ec18;
+            border: none;
+            transition: background 0.2s;
+        }
+        .user-message {
+            background: linear-gradient(120deg, #3bbafc 60%, #388bfa 100%);
+            color: #fff;
+            border-bottom-right-radius: 0.45rem;
+        }
+        .bot-message {
+            background: #d7ebff;
+            color: #22507a;
+            border-bottom-left-radius: 0.45rem;
+        }
+        .input-area {
+            padding: 1.15rem 1.15rem 1.2rem 1.15rem;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .input-bar {
+            flex: 1;
+            position: relative;
+            background: #eaf5ff;
+            border-radius: 1.25rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 7px #0e62b516;
+            padding: 0.2rem 0.25rem;
+        }
+        input[type="text"] {
+            width: 100%;
+            font-size: 1.1rem;
+            background: transparent;
+            border: none;
+            padding: 0.88rem 1rem 0.88rem 1.1rem;
+            border-radius: 1.1rem;
+            color: #165bb7;
+            outline: none;
+        }
+        input[type="text"]::placeholder {
+            color: #85a7d1;
+            opacity: 1;
+        }
+        .send-btn {
+            background: linear-gradient(135deg, #36a1f8 60%, #007cf0 100%);
+            color: #fff;
+            font-size: 1.23rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 1.3rem;
+            padding: 0.7rem 1.15rem;
+            margin-left: 0.3rem;
+            cursor: pointer;
+            box-shadow: 0 2px 10px #4f9fe318;
+            transition: background 0.18s, opacity 0.2s;
+        }
+        .send-btn:disabled {
+            opacity: 0.5;
+        }
+        @media (max-width: 600px) {
+            .chat-container { min-height: 100vh; height: 100vh; max-width: 100vw; border-radius: 0; }
+            #chat-history { padding-left: 0.3rem; padding-right: 0.3rem; }
+            .input-area { padding: 0.7rem; }
+            .brand { font-size: 1.35rem; }
+            .brand-logo { width: 1.7rem; height: 1.7rem; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="chat-container">
+    <header>
+        <span class="brand"><span class="brand-logo">💬</span> Agentic AI Helper</span>
+    </header>
+    <div id="chat-history">
+        <div class="message-row bot">
+            <div class="message bot-message">
+                Hi there! Ask me about university info, or just chat.
+            </div>
+        </div>
+    </div>
+    <form class="input-area" onsubmit="event.preventDefault();sendMessage();">
+        <div class="input-bar">
+            <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off">
+        </div>
+        <button id="send-btn" class="send-btn" title="Send">Send</button>
+    </form>
+</div>
+<script>
+    const chatHistory = document.getElementById('chat-history');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    function addMessage(content, isUser) {
+        const row = document.createElement('div');
+        row.className = `message-row ${isUser ? 'user' : 'bot'}`;
+        const msg = document.createElement('div');
+        msg.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+        msg.textContent = content;
+        row.appendChild(msg);
+        chatHistory.appendChild(row);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    async function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        addMessage(text, true);
+        userInput.value = '';
+        userInput.disabled = true;
+        sendBtn.disabled = true;
+
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: text,
+                    thread_id: "1"
+                }),
+            });
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            const data = await response.json();
+            addMessage(data.response, false);
+        } catch (error) {
+            addMessage("Error: Could not connect to the agent.", false);
+            console.error('Error:', error);
+        } finally {
+            userInput.disabled = false;
+            sendBtn.disabled = false;
+            userInput.focus();
+        }
+    }
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+    setTimeout(() => userInput.focus(), 400);
+</script>
+</body>
+</html>
